@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0e0b1f" />
+    <title>Imposter Game Room</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="page stack">
+      <header class="hero pop">
+        <div class="hero-icon" aria-hidden="true">🕵️</div>
+        <h1 class="title">Imposter Game Room</h1>
+        <p class="muted">Someone got a different question. Find them.</p>
+      </header>
+
+      <noscript
+        ><p class="card">Please turn on JavaScript to play.</p></noscript
+      >
+
+      <p id="loading" class="muted center">Loading…</p>
+      <div id="message" class="notice hidden" role="alert"></div>
+
+      <!-- Game picker -->
+      <section id="picker" class="game-grid hidden" aria-label="Pick a game">
+        <button type="button" class="game-card selected" id="game-imposter">
+          <span class="game-icon" aria-hidden="true">🎭</span>
+          <strong>Imposter</strong>
+          <span class="badge badge-done">Play</span>
+        </button>
+        <button type="button" class="game-card" disabled>
+          <span class="game-icon" aria-hidden="true">🎨</span>
+          <strong>Sketch Off</strong>
+          <span class="badge">Coming soon</span>
+        </button>
+        <button type="button" class="game-card" disabled>
+          <span class="game-icon" aria-hidden="true">🧠</span>
+          <strong>Trivia Clash</strong>
+          <span class="badge">Coming soon</span>
+        </button>
+        <button type="button" class="game-card" disabled>
+          <span class="game-icon" aria-hidden="true">💬</span>
+          <strong>Word Chain</strong>
+          <span class="badge">Coming soon</span>
+        </button>
+      </section>
+
+      <!-- Create or join -->
+      <section id="forms" class="stack hidden">
+        <div class="tabs">
+          <button type="button" class="tab active" id="tab-create">
+            Create room
+          </button>
+          <button type="button" class="tab" id="tab-join">Join room</button>
+        </div>
+
+        <form id="create-form" class="card stack">
+          <h2>Create a room</h2>
+          <label
+            >Your nickname
+            <input
+              class="input"
+              name="nickname"
+              maxlength="20"
+              autocomplete="nickname"
+              required
+            />
+          </label>
+          <label
+            >Room password
+            <input
+              class="input"
+              name="password"
+              type="password"
+              maxlength="50"
+              autocomplete="new-password"
+              required
+            />
+          </label>
+          <button class="btn btn-primary" type="submit">Create room</button>
+        </form>
+
+        <form id="join-form" class="card stack hidden">
+          <h2>Join a room</h2>
+          <label
+            >Room code
+            <input
+              class="input code-input"
+              name="code"
+              maxlength="12"
+              autocomplete="off"
+              autocapitalize="characters"
+              spellcheck="false"
+              required
+            />
+          </label>
+          <label
+            >Password
+            <input
+              class="input"
+              name="password"
+              type="password"
+              maxlength="50"
+              autocomplete="off"
+              required
+            />
+          </label>
+          <label
+            >Your nickname
+            <input
+              class="input"
+              name="nickname"
+              maxlength="20"
+              autocomplete="nickname"
+              required
+            />
+          </label>
+          <button class="btn btn-primary" type="submit">Join room</button>
+        </form>
+      </section>
+
+      <!-- Invite link -->
+      <section id="invite" class="stack hidden">
+        <form id="invite-form" class="card stack pop">
+          <h2>You're invited! 🎉</h2>
+          <label
+            >Your nickname
+            <input
+              class="input"
+              name="nickname"
+              maxlength="20"
+              autocomplete="nickname"
+              required
+            />
+          </label>
+          <button class="btn btn-primary" type="submit">Join game</button>
+        </form>
+        <a class="center" href="index.html">Go to the home page instead</a>
+      </section>
+    </main>
+
+    <script type="module" src="js/home.js"></script>
+  </body>
+</html>
