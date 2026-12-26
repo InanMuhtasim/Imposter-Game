@@ -120,6 +120,7 @@ async function show(state) {
     }
   }
 
+  renderInvite(state);
   renderChat(chatEl, state, actions);
 }
 

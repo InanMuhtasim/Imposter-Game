@@ -73,6 +73,30 @@ function playerList() {
           item.append(el("span", "badge badge-waiting", "Waiting"));
         item.append(el("span", "score", `${p.score ?? 0} pts`));
 
+        if (
+          state.me.is_host &&
+          p.id !== state.me.id &&
+          p.status === "active" &&
+          p.online
+        ) {
+          const promote = button("btn btn-small", "Make host", async () => {
+            if (
+              !confirm(`Make ${p.nickname} the host? You will become a player.`)
+            )
+              return;
+            promote.disabled = true;
+            try {
+              await actions.call("transfer_host", {
+                p_room_id: state.room.id,
+                p_player_id: p.id,
+              });
+            } catch {
+              promote.disabled = false;
+            }
+          });
+          item.append(promote);
+        }
+
         if (state.me.is_host && p.id !== state.me.id) {
           const kick = button("btn btn-danger btn-small", "Kick", async () => {
             if (!confirm(`Remove ${p.nickname} from the room?`)) return;
