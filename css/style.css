@@ -566,3 +566,108 @@ input[type="radio"] {
 .invite-dialog::backdrop {
   background: rgba(0, 0, 0, 0.7);
 }
+/* ---------- Home landing screen ---------- */
+.home {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.home .hero {
+  padding-top: 0;
+}
+.home .game-card {
+  padding: 14px 8px;
+  transition:
+    transform 0.15s,
+    box-shadow 0.2s;
+}
+.home .game-card:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+.home .game-card:not(:disabled):active {
+  transform: scale(0.97);
+}
+.home .game-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+.home .game-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
+.home .game-card:nth-child(4) {
+  animation-delay: 0.15s;
+}
+.home-actions .btn {
+  min-height: 58px;
+  font-size: 1.1rem;
+}
+.btn-join {
+  border: 2px solid var(--cyan);
+}
+
+/* ---------- Pop-ups ---------- */
+.modal {
+  margin: auto;
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius);
+  box-shadow: 0 0 40px rgba(139, 92, 246, 0.35);
+}
+.modal[open] {
+  animation: pop 0.25s ease-out;
+}
+.modal::backdrop {
+  background: rgba(5, 3, 14, 0.75);
+  backdrop-filter: blur(4px);
+}
+.modal-body {
+  padding: 18px;
+}
+.modal-body .row {
+  flex-wrap: nowrap;
+}
+.modal-close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+body:has(.modal[open]) {
+  overflow: hidden;
+}
+
+.link-btn {
+  align-self: center;
+  border: 0;
+  background: none;
+  color: var(--cyan);
+  font: inherit;
+  font-size: 0.9rem;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 8px;
+}
+
+/* Short phones: keep everything on one screen */
+@media (max-height: 700px) {
+  .home .hero-icon {
+    font-size: 2.4rem;
+  }
+  .home .game-card {
+    padding: 8px;
+    gap: 2px;
+  }
+  .home .game-icon {
+    font-size: 1.5rem;
+  }
+}

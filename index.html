@@ -11,7 +11,7 @@
     <link rel="stylesheet" href="css/style.css" />
   </head>
   <body>
-    <main class="page stack">
+    <main class="page stack home">
       <header class="hero pop">
         <div class="hero-icon" aria-hidden="true">🕵️</div>
         <h1 class="title">Imposter Game Room</h1>
@@ -27,22 +27,22 @@
 
       <!-- Game picker -->
       <section id="picker" class="game-grid hidden" aria-label="Pick a game">
-        <button type="button" class="game-card selected" id="game-imposter">
+        <button type="button" class="game-card selected pop" id="game-imposter">
           <span class="game-icon" aria-hidden="true">🎭</span>
           <strong>Imposter</strong>
           <span class="badge badge-done">Play</span>
         </button>
-        <button type="button" class="game-card" disabled>
+        <button type="button" class="game-card pop" disabled>
           <span class="game-icon" aria-hidden="true">🎨</span>
           <strong>Sketch Off</strong>
           <span class="badge">Coming soon</span>
         </button>
-        <button type="button" class="game-card" disabled>
+        <button type="button" class="game-card pop" disabled>
           <span class="game-icon" aria-hidden="true">🧠</span>
           <strong>Trivia Clash</strong>
           <span class="badge">Coming soon</span>
         </button>
-        <button type="button" class="game-card" disabled>
+        <button type="button" class="game-card pop" disabled>
           <span class="game-icon" aria-hidden="true">💬</span>
           <strong>Word Chain</strong>
           <span class="badge">Coming soon</span>
@@ -50,84 +50,24 @@
       </section>
 
       <!-- Create or join -->
-      <section id="forms" class="stack hidden">
-        <div class="tabs">
-          <button type="button" class="tab active" id="tab-create">
-            Create room
-          </button>
-          <button type="button" class="tab" id="tab-join">Join room</button>
-        </div>
-
-        <form id="create-form" class="card stack">
-          <h2>Create a room</h2>
-          <label
-            >Your nickname
-            <input
-              class="input"
-              name="nickname"
-              maxlength="20"
-              autocomplete="nickname"
-              required
-            />
-          </label>
-          <label
-            >Room password
-            <input
-              class="input"
-              name="password"
-              type="password"
-              maxlength="50"
-              autocomplete="new-password"
-              required
-            />
-          </label>
-          <button class="btn btn-primary" type="submit">Create room</button>
-        </form>
-
-        <form id="join-form" class="card stack hidden">
-          <h2>Join a room</h2>
-          <label
-            >Room code
-            <input
-              class="input code-input"
-              name="code"
-              maxlength="12"
-              autocomplete="off"
-              autocapitalize="characters"
-              spellcheck="false"
-              required
-            />
-          </label>
-          <label
-            >Password
-            <input
-              class="input"
-              name="password"
-              type="password"
-              maxlength="50"
-              autocomplete="off"
-              required
-            />
-          </label>
-          <label
-            >Your nickname
-            <input
-              class="input"
-              name="nickname"
-              maxlength="20"
-              autocomplete="nickname"
-              required
-            />
-          </label>
-          <button class="btn btn-primary" type="submit">Join room</button>
-        </form>
+      <section id="forms" class="stack home-actions hidden">
+        <button
+          type="button"
+          class="btn btn-primary btn-block"
+          id="open-create"
+        >
+          ✨ Create room
+        </button>
+        <button type="button" class="btn btn-block btn-join" id="open-join">
+          🔑 Join room
+        </button>
       </section>
 
       <!-- Invite link -->
       <section id="invite" class="stack hidden">
         <form id="invite-form" class="card stack pop">
           <h2>You're invited! 🎉</h2>
-          <label
+          <label id="invite-name"
             >Your nickname
             <input
               class="input"
@@ -137,11 +77,97 @@
               required
             />
           </label>
+          <div class="notice hidden" role="alert"></div>
           <button class="btn btn-primary" type="submit">Join game</button>
+          <button type="button" class="link-btn hidden" id="change-name">
+            Change name
+          </button>
         </form>
         <a class="center" href="index.html">Go to the home page instead</a>
       </section>
     </main>
+
+    <!-- Create room pop-up -->
+    <dialog id="create-modal" class="modal" aria-labelledby="create-title">
+      <form id="create-form" class="stack modal-body">
+        <div class="row">
+          <h2 id="create-title">Create a room</h2>
+          <button type="button" class="modal-close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <label
+          >Your nickname
+          <input
+            class="input"
+            name="nickname"
+            maxlength="20"
+            autocomplete="nickname"
+            required
+          />
+        </label>
+        <label
+          >Room password
+          <input
+            class="input"
+            name="password"
+            type="password"
+            maxlength="50"
+            autocomplete="new-password"
+            required
+          />
+        </label>
+        <div class="notice hidden" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Create room</button>
+      </form>
+    </dialog>
+
+    <!-- Join room pop-up -->
+    <dialog id="join-modal" class="modal" aria-labelledby="join-title">
+      <form id="join-form" class="stack modal-body">
+        <div class="row">
+          <h2 id="join-title">Join a room</h2>
+          <button type="button" class="modal-close" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <label
+          >Room code
+          <input
+            class="input code-input"
+            name="code"
+            maxlength="12"
+            autocomplete="off"
+            autocapitalize="characters"
+            spellcheck="false"
+            required
+          />
+        </label>
+        <label
+          >Password
+          <input
+            class="input"
+            name="password"
+            type="password"
+            maxlength="50"
+            autocomplete="off"
+            required
+          />
+        </label>
+        <label
+          >Your nickname
+          <input
+            class="input"
+            name="nickname"
+            maxlength="20"
+            autocomplete="nickname"
+            required
+          />
+        </label>
+        <div class="notice hidden" role="alert"></div>
+        <button class="btn btn-primary" type="submit">Join room</button>
+      </form>
+    </dialog>
 
     <script type="module" src="js/home.js"></script>
   </body>
